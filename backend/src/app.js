@@ -7,6 +7,7 @@ const sessionRoutes = require("./routes/sessionRoutes");
 const behaviorRoutes = require("./routes/behaviorRoutes");
 const threatRoutes = require("./routes/threatRoutes");
 const actionRoutes = require("./routes/actionRoutes");
+const demoRoutes = require("./routes/demoRoutes");
 
 const app = express();
 
@@ -22,6 +23,8 @@ app.use("/api/behavior", behaviorRoutes);
 app.use("/api/threats", threatRoutes);
 
 app.use("/api/actions", actionRoutes);
+
+app.use("/api/demo", demoRoutes);
 
 app.get("/", (req, res) => {
   res.send("TrustShield Backend Running");

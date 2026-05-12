@@ -337,7 +337,185 @@ const runAttackPlayback = async (req, res) => {
 
 };
 
+// =========================
+// RESET SESSION
+// =========================
+
+const resetDemoSession = async (req, res) => {
+
+  try {
+
+    const { session_id } = req.body;
+
+    if (!session_id) {
+      return res.status(400).json({
+        error: "session_id required",
+      });
+    }
+
+    // Reset DB session
+    await supabase
+      .from("sessions")
+      .update({
+        trust_score: 100,
+        session_status: "active",
+        threat_level: "low",
+      })
+      .eq("id", session_id);
+
+    // Emit realtime update
+    global.io.emit("trust-update", {
+      session_id,
+      trust_score: 100,
+      session_status: "active",
+      threat_level: "low",
+    });
+
+    return res.json({
+      success: true,
+      message: "Session reset successful",
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    return res.status(500).json({
+      error: "Internal server error",
+    });
+
+  }
+
+};
+
+// =========================
+// FORCE LOCKDOWN
+// =========================
+
+const forceLockdown = async (req, res) => {
+
+  try {
+
+    const { session_id } = req.body;
+
+    if (!session_id) {
+      return res.status(400).json({
+        error: "session_id required",
+      });
+    }
+
+    await supabase
+      .from("sessions")
+      .update({
+        trust_score: 35,
+        session_status: "restricted",
+        threat_level: "high",
+      })
+      .eq("id", session_id);
+
+    global.io.emit("trust-update", {
+      session_id,
+      trust_score: 35,
+      session_status: "restricted",
+      threat_level: "high",
+    });
+
+    global.io.emit("anomaly-detected", {
+      session_id,
+      anomaly_score: 65,
+      predicted_threat:
+        "Critical Threat Escalation",
+      reasons: [
+        "Manual security lockdown triggered",
+      ],
+    });
+
+    return res.json({
+      success: true,
+      message: "System lockdown activated",
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    return res.status(500).json({
+      error: "Internal server error",
+    });
+
+  }
+
+};
+
+// =========================
+// TRUST RECOVERY MODE
+// =========================
+
+const restoreTrust = async (req, res) => {
+
+  try {
+
+    const { session_id } = req.body;
+
+    if (!session_id) {
+      return res.status(400).json({
+        error: "session_id required",
+      });
+    }
+
+    let trust = 40;
+
+    const recoverySteps = [
+      50,
+      62,
+      74,
+      86,
+      95,
+    ];
+
+    recoverySteps.forEach((score, index) => {
+
+      setTimeout(() => {
+
+        global.io.emit("trust-update", {
+          session_id,
+          trust_score: score,
+          session_status:
+            score >= 80
+              ? "active"
+              : "suspicious",
+          threat_level:
+            score >= 80
+              ? "low"
+              : "medium",
+        });
+
+      }, index * 2000);
+
+    });
+
+    return res.json({
+      success: true,
+      message:
+        "Trust restoration initiated",
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    return res.status(500).json({
+      error: "Internal server error",
+    });
+
+  }
+
+};
+
 module.exports = {
   runDemoSimulation,
   runAttackPlayback,
+  resetDemoSession,
+  forceLockdown,
+  restoreTrust,
 };
