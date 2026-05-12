@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Test</title>
+</head>
+<body>
+
+<h1>Socket.IO Test</h1>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+<script>
+
+  const socket = io("http://localhost:5000");
+
+  socket.on("connect", () => {
+    console.log("Connected:", socket.id);
+  });
+
+  socket.on("trust-update", (data) => {
+    console.log("TRUST UPDATE:", data);
+  });
+
+  socket.on("anomaly-detected", (data) => {
+    console.log("ANOMALY:", data);
+  });
+
+  socket.on("session-drift", (data) => {
+  console.log("SESSION DRIFT:", data);
+});
+
+    socket.on(
+  "sensitive-action-alert",
+  (data) => {
+    console.log(
+      "SENSITIVE ACTION:",
+      data
+    );
+  }
+);
+
+  socket.on(
+  "demo-mode-triggered",
+  (data) => {
+    console.log(
+      "DEMO MODE:",
+      data
+    );
+  }
+);
+
+</script>
+
+</body>
+</html>
