@@ -192,6 +192,22 @@ const trackBehavior = async (req, res) => {
       .eq("id", session_id);
 
     // =========================
+  // STORE TRUST HISTORY
+  // =========================
+
+  await supabase
+    .from("trust_history")
+    .insert([
+      {
+        session_id,
+        previous_trust: previousTrust,
+        current_trust: trustScore,
+        trust_delta: trustDelta,
+        event_type,
+      },
+    ]);
+
+    // =========================
     // EXPLAINABLE AI
     // =========================
 
