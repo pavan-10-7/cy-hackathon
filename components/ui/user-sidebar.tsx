@@ -1,15 +1,16 @@
 'use client'
 
-import { LayoutDashboard, Activity, Users, FileText, ShieldCheck } from 'lucide-react'
+import { LayoutDashboard, Activity, Users, FileText, ShieldCheck, KeyRound } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const NAV_ITEMS = [
   { name: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Analytics', href: '#', icon: Activity },
+  { name: 'Analytics', href: '/analytics', icon: Activity },
   { name: 'Team', href: '/profile', icon: Users },
   { name: 'Reports', href: '/export-data', icon: FileText },
   { name: 'Security', href: '/settings', icon: ShieldCheck },
+  { name: 'Change Password', href: '/change-password', icon: KeyRound },
 ]
 
 export function UserSidebar() {

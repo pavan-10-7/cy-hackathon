@@ -53,7 +53,7 @@ export default function Threats() {
                 <span className={`text-sm font-bold uppercase tracking-widest ${log.severity === 'high' ? 'text-[#FF4D4D]' : 'text-[#D7FF3F]'}`}>
                   {log.severity === 'high' ? 'High Risk' : 'Verified'}
                 </span>
-                <span className="text-xs font-mono text-neutral-500">{log.timestamp.toLocaleString()}</span>
+                <span className="text-xs font-mono text-neutral-500">{new Date(log.timestamp).toLocaleString()}</span>
               </div>
               <p className="text-white text-lg">{log.message}</p>
             </div>

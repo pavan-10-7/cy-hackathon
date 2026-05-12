@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LenisProvider } from "@/components/shared/lenis-provider";
 import { GlobalBackground } from "@/components/shared/global-background";
+import { BehaviorTracker } from "@/components/BehaviorTracker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <LenisProvider>
           <GlobalBackground />
+          <BehaviorTracker />
           <div className="relative flex min-h-screen flex-col">
             {children}
           </div>

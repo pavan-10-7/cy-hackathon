@@ -3,41 +3,35 @@
 import { motion } from 'framer-motion'
 import { FileText, Download } from 'lucide-react'
 
-const REPORTS = [
-  { title: 'Q3 Behavioral Security Audit', date: 'Oct 01, 2026', size: '2.4 MB' },
-  { title: 'September Threat Summary', date: 'Sep 30, 2026', size: '1.1 MB' },
-  { title: 'Anomaly Resolution Matrix', date: 'Sep 15, 2026', size: '4.7 MB' },
-]
-
-export default function Reports() {
+export default function AdminReports() {
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="text-4xl font-black tracking-tight text-white">Compliance Reports</h1>
-        <p className="text-[#A1A1AA] text-lg font-light">Download exported audit logs and behavioral matrices.</p>
+    <div className="space-y-6 min-h-[800px]">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-black text-white tracking-tight">Compliance Reports</h1>
+          <p className="text-[#A1A1AA] text-sm">Audit logs and regulatory compliance exports.</p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 max-w-4xl">
-        {REPORTS.map((report, idx) => (
-          <motion.div 
-            key={report.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="group p-6 rounded-[24px] bg-white/[0.02] hover:bg-white/[0.04] backdrop-blur-xl border border-white/[0.05] transition-all flex items-center justify-between cursor-pointer"
-          >
-            <div className="flex items-center gap-5">
-              <div className="w-12 h-12 rounded-xl bg-white/[0.05] flex items-center justify-center border border-white/[0.1] group-hover:border-[#D7FF3F]/30 transition-colors">
-                <FileText className="w-6 h-6 text-[#A1A1AA] group-hover:text-[#D7FF3F] transition-colors" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          'SOC2 Type II Behavioral Audit',
+          'ISO 27001 Access Logs',
+          'GDPR Telemetry Processing Record',
+          'Q3 Trust Metrics Summary'
+        ].map((report, i) => (
+          <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.1 }} className="p-8 rounded-[32px] bg-white/[0.02] border border-white/[0.05] flex justify-between items-center group hover:bg-white/[0.04] transition-all cursor-pointer">
+            <div className="flex items-center gap-6">
+              <div className="w-14 h-14 rounded-2xl bg-white/[0.05] flex items-center justify-center group-hover:bg-[#D7FF3F]/10 transition-colors">
+                <FileText className="w-6 h-6 text-neutral-400 group-hover:text-[#D7FF3F]" />
               </div>
               <div>
-                <h3 className="text-white font-medium text-lg">{report.title}</h3>
-                <p className="text-[#A1A1AA] text-sm">{report.date} • {report.size}</p>
+                <h3 className="text-lg font-bold text-white mb-1">{report}</h3>
+                <p className="text-sm text-neutral-500">Generated on {new Date().toLocaleDateString()}</p>
               </div>
             </div>
-            
-            <button className="w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.05] hover:bg-[#D7FF3F] text-white hover:text-black transition-all">
-              <Download className="w-4 h-4" />
+            <button className="text-neutral-500 group-hover:text-white transition-colors">
+              <Download className="w-6 h-6" />
             </button>
           </motion.div>
         ))}

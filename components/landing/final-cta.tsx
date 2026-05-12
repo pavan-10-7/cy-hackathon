@@ -43,9 +43,9 @@ export function FinalCTA() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
           <Link href="/login">
-            <button className="group relative inline-flex items-center justify-center gap-3 rounded-2xl bg-[#D7FF3F] px-10 py-5 text-black font-semibold text-lg hover:scale-[1.03] transition-all duration-500 ease-out hover:shadow-[0_0_50px_rgba(215,255,63,0.25)]">
-              Launch Live Demo
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+            <button className="group relative inline-flex items-center justify-center gap-3 rounded-full bg-[#D7FF3F] px-12 py-6 text-black font-semibold text-xl hover:scale-[1.03] transition-all duration-500 ease-out hover:shadow-[0_0_80px_rgba(215,255,63,0.3)]">
+              Go To Login
+              <ArrowRight className="w-6 h-6 group-hover:translate-x-1.5 transition-transform duration-500" />
             </button>
           </Link>
         </motion.div>
