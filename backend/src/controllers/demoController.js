@@ -124,6 +124,220 @@ const runDemoSimulation = async (req, res) => {
 
 };
 
+// =========================
+// AUTO ATTACK PLAYBACK
+// =========================
+
+const runAttackPlayback = async (req, res) => {
+
+  try {
+
+    const { session_id } = req.body;
+
+    if (!session_id) {
+      return res.status(400).json({
+        error: "session_id required",
+      });
+    }
+
+    // =========================
+    // PLAYBACK SEQUENCE
+    // =========================
+
+    const playback = [
+
+      // NORMAL
+      {
+        delay: 1000,
+
+        trust_score: 100,
+
+        session_status: "active",
+
+        threat_level: "low",
+
+        predicted_threat:
+          "Low Risk Activity",
+
+        reasons: [
+          "Behavior appears normal",
+        ],
+      },
+
+      // SLIGHT ANOMALY
+      {
+        delay: 3000,
+
+        trust_score: 88,
+
+        session_status: "active",
+
+        threat_level: "low",
+
+        predicted_threat:
+          "Credential Misuse",
+
+        reasons: [
+          "Typing rhythm inconsistency detected",
+        ],
+      },
+
+      // DRIFT DETECTED
+      {
+        delay: 5000,
+
+        trust_score: 74,
+
+        session_status: "suspicious",
+
+        threat_level: "medium",
+
+        predicted_threat:
+          "Session Hijacking",
+
+        reasons: [
+          "Behavioral drift detected",
+          "Suspicious navigation flow detected",
+        ],
+      },
+
+      // HIGH RISK
+      {
+        delay: 7000,
+
+        trust_score: 61,
+
+        session_status: "restricted",
+
+        threat_level: "high",
+
+        predicted_threat:
+          "Bot Activity",
+
+        reasons: [
+          "Rapid interaction spikes detected",
+          "Abnormal cursor movement detected",
+        ],
+      },
+
+      // FINAL RESTRICTION
+      {
+        delay: 9000,
+
+        trust_score: 48,
+
+        session_status: "restricted",
+
+        threat_level: "high",
+
+        predicted_threat:
+          "Session Hijacking",
+
+        reasons: [
+          "Critical trust degradation detected",
+          "Sensitive action blocked",
+        ],
+      },
+
+    ];
+
+    // =========================
+    // EXECUTE PLAYBACK
+    // =========================
+
+    playback.forEach((step) => {
+
+      setTimeout(() => {
+
+        // Trust update
+        global.io.emit(
+          "trust-update",
+          {
+            session_id,
+            trust_score:
+              step.trust_score,
+            session_status:
+              step.session_status,
+            threat_level:
+              step.threat_level,
+          }
+        );
+
+        // Anomaly event
+        global.io.emit(
+          "anomaly-detected",
+          {
+            session_id,
+            anomaly_score:
+              100 - step.trust_score,
+            predicted_threat:
+              step.predicted_threat,
+            reasons:
+              step.reasons,
+          }
+        );
+
+        // Drift detection
+        if (
+          step.trust_score < 80
+        ) {
+
+          global.io.emit(
+            "session-drift",
+            {
+              session_id,
+              current_trust:
+                step.trust_score,
+              message:
+                "Behavioral drift detected",
+            }
+          );
+
+        }
+
+        // Sensitive action escalation
+        if (
+          step.trust_score < 60
+        ) {
+
+          global.io.emit(
+            "sensitive-action-alert",
+            {
+              session_id,
+              action_type:
+                "export_data",
+              verification_required:
+                true,
+              action_status:
+                "restricted",
+            }
+          );
+
+        }
+
+      }, step.delay);
+
+    });
+
+    return res.json({
+      success: true,
+      message:
+        "Attack playback started",
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    return res.status(500).json({
+      error: "Internal server error",
+    });
+
+  }
+
+};
+
 module.exports = {
   runDemoSimulation,
+  runAttackPlayback,
 };
